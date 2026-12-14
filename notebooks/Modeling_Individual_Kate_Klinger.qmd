@@ -876,7 +876,8 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 queue[cols].sort_values("rank").to_csv(OUT_DIR / "fy2026_prospect_queue.csv", index=False)
 print(f"Wrote {len(queue):,} ranked donors to {OUT_DIR / 'fy2026_prospect_queue.csv'}")
 print(f"Top-1,000 overlap between logistic and LightGBM: {len(set(score26.nsmallest(K, 'rank')['donor_id']) & set(score26.nlargest(K, 'p_lgb')['donor_id'])) / K:.0%}")
-queue[cols].sort_values("rank").head(10).style.format({"p_12m": "{:.1%}", "amount_t": "${:,.0f}", "amount_3yr": "${:,.0f}"}).hide(axis="index")
+# donor IDs stay in the CSV, not in the published report
+queue[cols].sort_values("rank").head(10).drop(columns="donor_id").style.format({"p_12m": "{:.1%}", "amount_t": "${:,.0f}", "amount_3yr": "${:,.0f}"}).hide(axis="index")
 ```
 
 ### Coverage audit
