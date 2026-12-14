@@ -47,7 +47,7 @@ PBS Utah's development officers can personally cultivate about 1,000 donors a ye
 
 ## My individual contribution
 
-I did all of the work in this repository:
+What I did in these notebooks:
 
 - **Built the analysis dataset from nine raw tables.** I found and removed defective duplicate records, reconciled legacy and current gift systems, and built a donor × fiscal-year panel of giving, recency, soft-credit, solicitation and Passport features.
 - **Defined the target and the eligible population**, including lapsed donors. Lapsed donors are 75% of eligible donor-years but only 8% of converters, so I report results for each segment separately.
