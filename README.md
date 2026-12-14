@@ -2,7 +2,7 @@
 
 **Kate Klinger · MSBA Capstone (IS 6813), University of Utah · Fall 2026**
 
-In 2025 Congress cut federal funding for public broadcasting, which left PBS Utah about **\$2 million a year short**. Donors who give **\$1,200 or more a year** make up less than half a percent of donors but a large share of revenue. I built a model that ranks PBS Utah's 145,000 smaller and lapsed donors by how likely each one is to become a major donor next year. On years the model never saw, **its top 1,000 donors include 77% of the people who actually became major donors**. Sorting by last year's gift, the simple rule staff could use today, gets 69%. Among donors who have **never** given at the major level, where staff need the most help, the model raises the share found from 49% to 58%.
+In 2025 Congress cut federal funding for public broadcasting, which left PBS Utah about **\$2 million a year short**. Donors who give **\$1,200 or more a year** make up only 0.25–0.38% of donors but bring in 5–11% of donor revenue. I built a model that ranks PBS Utah's 145,000 smaller and lapsed donors by how likely each one is to become a major donor next year. On years the model never saw, **its top 1,000 donors include 77% of the people who actually became major donors**. Sorting by last year's gift, the simple rule staff could use today, gets 69%. Among donors who have **never** given at the major level, where staff need the most help, the model raises the share found from 49% to 58%.
 
 | Notebook | What it covers | View |
 |---|---|---|
@@ -19,10 +19,10 @@ PBS Utah's development officers can personally cultivate about 1,000 donors a ye
 
 ## Business value
 
-- **More major donors from the same officer time.** At a list of 1,000, the model finds about 8 more of every 100 future major donors than the current-practice rule. Each is a donor giving at least \$1,200 a year, often for many years.
-- **It finds donors staff don't already know.** The baselines pick out the \$600 donors that officers are already watching. The extra converters the model finds are mostly **\$100–250 donors** with a soft credit, a long giving record, or a major gift years ago. Those are exactly the people a sort on current giving misses.
-- **A plan staff can use.** The output is a working queue. An *Immediate priority* group (ranks 1–1,000) comes with each donor's probability, a likely giving tier, and their top three reasons for being on the list. A *Long-term nurture* watch list (ranks 1,001–5,000) comes with an expected range of converters (about 74–82 for FY2027) that staff can plan around.
-- **Money not spent on dead ends.** Passport streaming data and solicitation counts added nothing once giving history was known, so PBS Utah does not need to build data pipelines for them to support this model.
+- **More major donors from the same officer time.** At a list of 1,000, the model finds about 8 more of every 100 future major donors than the current-practice rule.
+- **It finds donors staff don't already know.** Every method, including simple sorting, finds the \$600 donors. The extra converters the model finds are mostly **\$100–250 donors** with a soft credit, a long giving record, or a major gift years ago. Those are exactly the people a sort on current giving misses.
+- **A plan staff can use.** The output is a working queue. An *Immediate priority* group (ranks 1–1,000) comes with each donor's probability, a likely giving tier, and their top three reasons for being on the list. A *Long-term nurture* watch list covers ranks 1,001–5,000. The model also gives an expected number of converters (about 74–82 for FY2027) that staff can plan around.
+- **Money not spent on dead ends.** Passport streaming data and solicitation counts added nothing once giving history was known, so this model does not need them as inputs.
 
 ## Results
 
@@ -35,7 +35,7 @@ PBS Utah's development officers can personally cultivate about 1,000 donors a ye
 | **Regularized logistic regression (recommended)** | **77%** | **58%** | **0.29** |
 | 3-year total giving | 73% | — | 0.10–0.17 |
 | Prior-year giving (current-practice rule) | 69% | 49% | 0.10–0.17 |
-| Random list | ~1% | ~1% | — |
+| Random list | ~1% | — | — |
 
 - The gain over prior-year giving is **statistically significant**: 14 vs. 2 discordant converters in an exact paired (McNemar) test, p = 0.004.
 - **LightGBM and an ensemble did no better**, so I recommend the simpler, explainable logistic model.
