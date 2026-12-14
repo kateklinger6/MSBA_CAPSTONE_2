@@ -55,7 +55,6 @@ What I did in these notebooks:
 - **Tested the project's own success target against the data.** Simple sorting rules already beat the original goal (25% of converters in the top 10%) by a wide margin: 84% recall. I proposed a stricter target instead: beat the best baseline at the 1,000-donor list size officers can actually work.
 - **Designed a rolling-origin backtest** in which every prediction uses only data available on its date. I tuned on FY2022–23 and kept FY2024–25 untouched for the final test.
 - **Compared models against baselines** with a paired significance test, a calibration check, robustness checks (officer contact, the FY2026 donation surge) and a demographic coverage audit, then **scored the FY2026 prospect queue**.
-- **Wrote a combined data dictionary** covering every variable in all nine tables, with a use / drop / leaks status for each ([`docs/data_dictionary_combined.md`](docs/data_dictionary_combined.md)).
 
 ## Interview talking points
 
@@ -89,7 +88,7 @@ notebooks/
   EDA_Individual_Kate_Klinger.qmd / .html        individual EDA (source + rendered report)
   Modeling_Individual_Kate_Klinger.qmd / .html   individual modeling (source + rendered report)
 docs/
-  data_dictionary_combined.md / .csv             every variable in all nine tables, with use / drop / leaks status
+  data_dictionary_combined.md / .csv             data dictionary for the nine tables (provided with the course data)
 images/                                          figures used in this README
 ```
 
